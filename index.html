@@ -44,36 +44,35 @@ a{color:inherit}
 </div></nav>
 
 <style>
-.hero{background:var(--red);color:#fff;position:relative;overflow:hidden}
+.hero{background:radial-gradient(ellipse 70% 60% at 50% 0%,rgba(255,120,110,.35),transparent 70%),linear-gradient(180deg,#c3161f 0%,#a80f1c 55%,#7d0a14 100%);color:#fff;position:relative;overflow:hidden;isolation:isolate}
+.snowfall{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 .hero .top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:end;padding:clamp(28px,4vw,52px) max(5vw,16px) 0}
 .hero h1{font-size:clamp(34px,5.4vw,58px);letter-spacing:-.01em;text-wrap:balance}
 .hero h1 span{display:block;font-size:.5em;font-weight:400;opacity:.9;margin-top:6px}
 .who{background:rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:14px 18px;font-size:15px}
 .who b{display:block;font-family:Mitr,sans-serif;font-weight:500;font-size:19px}
-.scene{display:block;width:100%;height:clamp(240px,34vw,400px);margin-top:12px}
+.scene{display:block;width:100%;height:clamp(210px,38vw,440px);margin-top:8px;overflow:visible}
 .flake{animation:fall linear infinite}
-@keyframes fall{from{transform:translateY(-20px)}to{transform:translateY(430px)}}
+@keyframes fall{from{transform:translateY(-40px)}to{transform:translateY(1400px)}}
 @media(max-width:760px){.hero .top{grid-template-columns:1fr}}
 </style>
 <header class="hero" id="top">
+  <svg class="snowfall" aria-hidden="true"><defs><g id="sf"><path d="M0-7V7M-6-3.5 6 3.5M-6 3.5 6-3.5" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></g></defs><g id="flakes"></g></svg>
   <div class="wrap top">
     <div>
       <h1>Portfolio Scratch<span>Christmas Edition</span></h1>
     </div>
     <div class="who" id="who"></div>
   </div>
-  <svg class="scene" viewBox="0 0 1000 400" preserveAspectRatio="xMidYMax slice" role="img" aria-label="ฉากคริสต์มาส มีต้นคริสต์มาสประดับลูกบอล ตุ๊กตาหิมะ คุกกี้จินเจอร์เบรด แคนดี้เคน และกล่องของขวัญ">
+  <svg class="scene" viewBox="0 0 1000 400" preserveAspectRatio="xMidYMax meet" role="img" aria-label="ฉากคริสต์มาส มีต้นคริสต์มาสประดับลูกบอล ตุ๊กตาหิมะ คุกกี้จินเจอร์เบรด แคนดี้เคน และกล่องของขวัญ">
     <defs>
       <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b3121f"/><stop offset="1" stop-color="#8e0d18"/></linearGradient>
       <linearGradient id="snow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e3ecf2"/></linearGradient>
       <radialGradient id="orn" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset=".3" stop-color="#fff" stop-opacity="0"/></radialGradient>
       <g id="cane"><path d="M0 130V24a22 22 0 0 1 44 0v10" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round"/><path d="M0 130V24a22 22 0 0 1 44 0v10" fill="none" stroke="#d81e2c" stroke-width="14" stroke-dasharray="12 12" stroke-linecap="butt"/></g>
-      <g id="sf"><path d="M0-7V7M-6-3.5 6 3.5M-6 3.5 6-3.5" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></g>
     </defs>
-    <rect width="1000" height="400" fill="url(#sky)"/>
-    <g fill="#fff" opacity=".9" id="flakes"></g>
-    <path d="M0 330C180 300 330 315 500 322S820 300 1000 318V400H0Z" fill="#f3e9e9" opacity=".55"/>
-    <path d="M0 350C200 330 400 345 560 340S860 330 1000 345V400H0Z" fill="url(#snow)"/>
+    <path d="M-2000 325C-1400 305-700 340-200 328S330 312 500 322S820 302 1000 318S1700 335 2200 318S2800 330 3000 325V600H-2000Z" fill="#f3e9e9" opacity=".55"/>
+    <path d="M-2000 348C-1300 336-700 356-200 347S400 340 560 342S860 332 1000 345S1800 352 2300 340S2800 350 3000 346V600H-2000Z" fill="url(#snow)"/>
     <!-- tree -->
     <g transform="translate(720 0)">
       <ellipse cx="0" cy="352" rx="120" ry="12" fill="#c9d6df"/>
@@ -134,6 +133,7 @@ a{color:inherit}
 </style>
 <section class="band idx" id="index"><div class="wrap">
   <h2>สารบัญ 10 บทเรียน</h2>
+  <p>แต่ละบทมีครบ 6 ส่วนตามเกณฑ์: Concept, Block Description, Example, Coding Screenshot, Result และ Reflection พร้อมโปรเจกต์ Scratch ที่เล่นได้จริงในหน้าเว็บ</p>
   <ul class="orns" id="orns"></ul>
 </div></section>
 
@@ -150,12 +150,16 @@ a{color:inherit}
 .box h3 i{font-style:normal;font-size:12.5px;font-family:Sarabun,sans-serif;font-weight:700;background:var(--red);color:#fff;border-radius:99px;padding:1px 9px}
 .box p{margin:0 0 10px}.box p:last-child{margin:0}
 .box ul{margin:0;padding-left:1.2em}
-.bl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 14px;align-items:start}
-.bl p{margin:0;font-size:15.5px}
-.blk{display:inline-block;color:#fff;font-weight:600;font-size:14px;padding:5px 12px 6px;border-radius:6px 6px 6px 6px;white-space:nowrap;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18);position:relative}
-.blk.hat{border-radius:22px 22px 6px 6px;padding-top:9px}
-.script{background:light-dark(#f4f6fb,#0d2219);border-radius:12px;padding:16px;overflow-x:auto;margin:12px 0}
-.script .blk{display:table;margin-bottom:3px}
+.bl{display:grid;gap:0}
+.bi{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;padding:8px 0;border-bottom:1px solid var(--line)}
+.bi:last-child{border-bottom:0}
+.bv{flex:none;max-width:100%;overflow-x:auto}
+.bi p{margin:0;font-size:15.5px;flex:1 1 14em}
+pre.blocks{margin:0;font:13px/1.4 ui-monospace,monospace;white-space:pre;background:none;color:var(--ink);padding:0}
+.scratchblocks{display:block}
+.scratchblocks svg{display:block;max-width:none}
+.script{background:#f9f9f9 radial-gradient(#dcdcdc 1px,transparent 1px) 0 0/20px 20px;border:1px solid #e3e3e3;border-radius:12px;padding:16px;overflow-x:auto;margin:12px 0}
+.script pre.blocks{color:#333}
 .cap{font-size:13.5px;color:var(--soft)}
 .slot{border:2px dashed var(--line);border-radius:12px;padding:22px 16px;text-align:center;color:var(--soft);font-size:14.5px;background:light-dark(#fffaf3,#0f2a20)}
 .slot code{background:var(--tint);padding:1px 6px;border-radius:5px;overflow-wrap:anywhere}
@@ -172,7 +176,7 @@ th{font-family:Mitr,sans-serif;font-weight:500;background:var(--tint)}
 .check{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;list-style:none;padding:0;margin:0}
 .check li{border-radius:10px;padding:8px 10px;color:#fff;font-weight:600;font-size:14px}
 pre{background:#1d1a17;color:#f5f1ea;border-radius:10px;padding:14px;font-size:14px;margin:0}
-@media(max-width:760px){.cols{grid-template-columns:1fr}.check{grid-template-columns:repeat(2,minmax(0,1fr))}.bl{grid-template-columns:1fr;gap:4px}.bl p{margin-bottom:8px}}
+@media(max-width:760px){.cols{grid-template-columns:1fr}.check{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}}
 </style>
 <main id="lessons"></main>
@@ -188,95 +192,203 @@ pre{background:#1d1a17;color:#f5f1ea;border-radius:10px;padding:14px;font-size:1
   <p>สร้างด้วย Scratch (scratch.mit.edu) · ปีการศึกษา 2569</p>
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/scratchblocks@3.6.4/build/scratchblocks.min.js"></script>
 <script>
 {
 /* ===== แก้ข้อมูลของตัวเองตรงนี้ ===== */
-const STUDENT={name:'นางสาวธัญธร สืบแสน',id:'67105010296',course:'ETC311 Block Code'};
+const STUDENT={name:'นางสาวธัญธร สืบแสน',id:'67105010296',course:'ETC311 Block Code',teacher:''};
 /* สีหมวด block ตาม Scratch 3 */
-const C={motion:'#4C97FF',looks:'#9966FF',sound:'#CF63CF',events:'#E6A800',control:'#FFAB19',sensing:'#5CB1D6',operators:'#59C059',variables:'#FF8C1A',lists:'#FF661A',pen:'#0fBD8C'};
-/* แต่ละบท: scratch = Project ID (ตัวเลขท้ายลิงก์ scratch.mit.edu/projects/xxxxx), img = ชื่อไฟล์ภาพหน้าจอ, reflection = สิ่งที่ได้เรียนรู้ของตัวเอง */
+const C={motion:'#4C97FF',looks:'#9966FF',sound:'#CF63CF',events:'#FFBF00',control:'#FFAB19',sensing:'#5CB1D6',operators:'#59C059',variables:'#FF8C1A',lists:'#FF661A',myblocks:'#FF6680'};
+/* บล็อกเขียนด้วยรูปแบบ scratchblocks (ข้อความเดียวกับใน Scratch ภาษาอังกฤษ) แล้วเว็บจะวาดให้เหมือนของจริง
+   แต่ละบท: scratch = Project ID (ตัวเลขท้ายลิงก์ scratch.mit.edu/projects/xxxxx), img = ชื่อไฟล์ภาพหน้าจอ, reflection = สิ่งที่ได้เรียนรู้ของตัวเอง */
 const L=[
 {t:'Introduction to Block Coding',th:'ความรู้เบื้องต้นเกี่ยวกับ Block Coding',c:'#b3121f',
-concept:'<p>Block Coding คือการเขียนโปรแกรมด้วยการลาก “บล็อกคำสั่ง” มาต่อกันเหมือนตัวต่อจิ๊กซอว์ แต่ละบล็อกแทนคำสั่งหนึ่งคำสั่ง รูปทรงของบล็อกบอกว่าต่อกันได้หรือไม่ จึงไม่มีปัญหาพิมพ์ผิดหรือ syntax error</p><p>โปรแกรมทำงานจากบนลงล่างตามลำดับบล็อกที่ต่อกัน เริ่มจากบล็อกเหตุการณ์ (หัวโค้ง) เช่น เมื่อคลิกธงเขียว แล้วทำคำสั่งถัดไปทีละบล็อก</p>',
-blocks:[['events','เมื่อคลิก 🏁','บล็อกหมวก (Hat) จุดเริ่มต้นของสคริปต์',1],['motion','เคลื่อนที่ 10 ก้าว','บล็อกคำสั่ง (Stack) ทำงานหนึ่งอย่าง ต่อบน-ล่างได้'],['operators','( ) + ( )','บล็อกรายงานค่า (Reporter) ใช้ใส่ในช่องของบล็อกอื่น'],['control','ทำซ้ำ 10 ครั้ง','บล็อก C ครอบบล็อกอื่นไว้ข้างใน']],
-extra:'<table><thead><tr><th>หัวข้อ</th><th>Block Coding</th><th>Text-Based Coding</th></tr></thead><tbody><tr><td>วิธีเขียน</td><td>ลากบล็อกมาต่อกัน</td><td>พิมพ์คำสั่งเป็นตัวอักษร</td></tr><tr><td>ข้อผิดพลาด</td><td>แทบไม่มี syntax error</td><td>พิมพ์ผิดนิดเดียวก็รันไม่ได้</td></tr><tr><td>เหมาะกับ</td><td>ผู้เริ่มต้น เด็ก ฝึกตรรกะ</td><td>งานจริง ระบบขนาดใหญ่</td></tr><tr><td>ความยืดหยุ่น</td><td>จำกัดตามบล็อกที่มี</td><td>สูง เขียนได้แทบทุกอย่าง</td></tr><tr><td>ตัวอย่าง</td><td>Scratch, Blockly</td><td>Python, C, JavaScript</td></tr></tbody></table><h4 style="margin:16px 0 8px">ตัวอย่างโปรแกรมที่ใช้ Block Coding</h4><ul class="progs"><li><b>Scratch</b>สร้างเกม แอนิเมชัน (MIT)</li><li><b>ScratchJr</b>สำหรับเด็กเล็ก บนแท็บเล็ต</li><li><b>Code.org</b>บทเรียน Hour of Code</li><li><b>Blockly</b>ไลบรารีบล็อกของ Google</li><li><b>MIT App Inventor</b>สร้างแอปมือถือ</li><li><b>mBlock / micro:bit</b>ควบคุมหุ่นยนต์และบอร์ด</li></ul>',
-ex:'ตัวอย่าง: ดาวบนยอดต้นคริสต์มาสหมุน 1 รอบ เขียนแบบบล็อกเทียบกับแบบข้อความ (Python)',
-script:[['events','เมื่อคลิก 🏁',0,1],['control','ทำซ้ำ 36 ครั้ง',0],['motion','หมุน ↻ 10 องศา',1],['looks','พูด เมอร์รี่คริสต์มาส! 2 วินาที',0]],
-code:'for i in range(36):\n    star.turn(10)\nstar.say("เมอร์รี่คริสต์มาส!", 2)',
+concept:'<p>Block Coding คือการเขียนโปรแกรมด้วยการลาก “บล็อกคำสั่ง” มาต่อกันเหมือนตัวต่อจิ๊กซอว์ แต่ละบล็อกแทนคำสั่งหนึ่งคำสั่ง <b>รูปทรงของบล็อกบอกว่าต่อกันได้หรือไม่</b> จึงไม่มีปัญหาพิมพ์ผิดหรือ syntax error</p><p>โปรแกรมทำงานจากบนลงล่างตามลำดับบล็อกที่ต่อกัน เริ่มจากบล็อกเหตุการณ์ (หัวโค้ง) เช่น เมื่อคลิกธงเขียว แล้วทำคำสั่งถัดไปทีละบล็อก สีของบล็อกบอกหมวด เช่น ฟ้า = Motion ม่วง = Looks</p>',
+blocks:[['when @greenFlag clicked','Hat block (หัวโค้ง) จุดเริ่มต้นของสคริปต์ วางได้แค่ด้านบนสุด'],['move (10) steps','Stack block มีรอยบากบน-ล่าง ต่อซ้อนกันเป็นลำดับ'],['(x position)','Reporter block (ขอบมน) ส่งค่าตัวเลขหรือข้อความ ใส่ในช่องวงรีของบล็อกอื่น'],['<mouse down?>','Boolean block (หกเหลี่ยม) ให้ค่าจริง/เท็จ ใส่ในช่องเงื่อนไข'],['forever\nend','C block ครอบบล็อกอื่นไว้ข้างในเพื่อทำซ้ำหรือเลือกทาง'],['stop [all v]','Cap block (ล่างเรียบ) จบสคริปต์ ต่อบล็อกใต้มันไม่ได้']],
+extra:'<div class="scroll"><table><thead><tr><th>หัวข้อ</th><th>Block Coding</th><th>Text-Based Coding</th></tr></thead><tbody><tr><td>วิธีเขียน</td><td>ลากบล็อกมาต่อกัน</td><td>พิมพ์คำสั่งเป็นตัวอักษร</td></tr><tr><td>ข้อผิดพลาด</td><td>แทบไม่มี syntax error</td><td>พิมพ์ผิดนิดเดียวก็รันไม่ได้</td></tr><tr><td>เหมาะกับ</td><td>ผู้เริ่มต้น ฝึกตรรกะ</td><td>งานจริง ระบบขนาดใหญ่</td></tr><tr><td>ความยืดหยุ่น</td><td>จำกัดตามบล็อกที่มี</td><td>สูง เขียนได้แทบทุกอย่าง</td></tr><tr><td>ตัวอย่าง</td><td>Scratch, Blockly</td><td>Python, C, JavaScript</td></tr></tbody></table></div><h4 style="margin:16px 0 8px">ตัวอย่างโปรแกรมที่ใช้ Block Coding</h4><ul class="progs"><li><b>Scratch</b>สร้างเกม แอนิเมชัน (MIT)</li><li><b>ScratchJr</b>สำหรับเด็กเล็ก บนแท็บเล็ต</li><li><b>Code.org</b>บทเรียน Hour of Code</li><li><b>Blockly</b>ไลบรารีบล็อกของ Google</li><li><b>MIT App Inventor</b>สร้างแอปมือถือ</li><li><b>mBlock / micro:bit</b>ควบคุมหุ่นยนต์และบอร์ด</li></ul>',
+ex:'ตัวอย่าง: คลิกดาวบนยอดต้นคริสต์มาส ดาวหมุน 1 รอบแล้วอวยพร เขียนแบบบล็อกเทียบกับแบบข้อความ (Python)',
+script:`when this sprite clicked
+repeat (36)
+turn @turnRight (10) degrees
+end
+say [Merry Christmas!] for (2) seconds`,
+code:'for i in range(36):\n    star.turn_right(10)\nstar.say("Merry Christmas!", 2)',
 result:'ดาวหมุนครบ 360 องศา (36 × 10) แล้วพูดอวยพร เห็นว่าคำสั่งเดียวกันเขียนแบบบล็อกได้โดยไม่ต้องจำไวยากรณ์'},
+
 {t:'Motion & Movement Blocks',th:'การควบคุมการเคลื่อนที่',c:C.motion,
-concept:'<p>เวที Scratch เป็นระบบพิกัด x (−240 ถึง 240) และ y (−180 ถึง 180) จุดกลางคือ (0,0) บล็อก Motion สั่งให้ตัวละครเปลี่ยนตำแหน่งและทิศทางบนพิกัดนี้</p><p>ถ้าเปลี่ยนตำแหน่งทีละน้อยต่อเนื่อง ร่วมกับการรอสั้น ๆ ตาจะเห็นเป็นการเคลื่อนไหว นี่คือหลักของ Animation เบื้องต้น</p>',
-blocks:[['motion','เคลื่อนที่ 10 ก้าว','เดินไปข้างหน้าตามทิศที่หันอยู่ 10 หน่วย'],['motion','หมุน ↻ 15 องศา','หมุนตัวตามเข็มนาฬิกา (หรือ ↺ ทวนเข็ม)'],['motion','ไปที่ x: 0 y: 0','กระโดดไปตำแหน่งที่กำหนดทันที'],['motion','เลื่อนใน 1 วินาที ไปที่ x: y:','ไหลไปยังตำแหน่งอย่างนุ่มนวลตามเวลาที่กำหนด']],
-ex:'ตัวอย่างของฉัน: “ซานต้าขับเลื่อนส่งของ” เลื่อนจากซ้ายไปขวาข้ามหลังคาบ้าน แล้วหมุนตัวกลับ',
-script:[['events','เมื่อคลิก 🏁',0,1],['motion','ไปที่ x: -200 y: -60',0],['motion','เลื่อนใน 2 วินาที ไปที่ x: 0 y: 80',0],['control','ทำซ้ำ 10 ครั้ง',0],['motion','เคลื่อนที่ 15 ก้าว',1],['control','รอ 0.1 วินาที',1],['motion','หมุน ↻ 180 องศา',0]],
-result:'เลื่อนของซานต้าเหินขึ้นฟ้า เดินต่ออีก 150 ก้าวแบบกระตุกเป็นจังหวะ แล้วกลับหัวหันหลัง'},
+concept:'<p>เวที Scratch เป็นระบบพิกัด <b>x (−240 ถึง 240)</b> และ <b>y (−180 ถึง 180)</b> จุดกลางคือ (0,0) ทิศ 90 คือหันขวา 0 คือหันขึ้น บล็อก Motion สั่งให้ตัวละครเปลี่ยนตำแหน่งและทิศทางบนพิกัดนี้</p><p>ถ้าเปลี่ยนตำแหน่งทีละน้อยต่อเนื่อง ร่วมกับสลับชุดและรอสั้น ๆ ตาจะเห็นเป็นการเคลื่อนไหว นี่คือหลักของ Animation เบื้องต้น</p>',
+blocks:[['move (10) steps','เดินไปข้างหน้าตามทิศที่หันอยู่ 10 หน่วย (ใส่ค่าลบเพื่อถอย)'],['turn @turnRight (15) degrees','หมุนตามเข็มนาฬิกา 15 องศา'],['turn @turnLeft (15) degrees','หมุนทวนเข็มนาฬิกา 15 องศา'],['go to (random position v)','กระโดดไปตำแหน่งสุ่ม หรือไปหาเมาส์/ตัวละครอื่น'],['go to x: (0) y: (0)','กระโดดไปพิกัดที่กำหนดทันที'],['glide (1) secs to x: (0) y: (0)','ไหลไปยังพิกัดอย่างนุ่มนวลในเวลาที่กำหนด'],['point in direction (90)','หันไปทิศที่กำหนด'],['point towards (mouse-pointer v)','หันหน้าเข้าหาเมาส์หรือตัวละครอื่น'],['change x by (10)','เลื่อนแนวนอน (บวก = ขวา)'],['change y by (10)','เลื่อนแนวตั้ง (บวก = ขึ้น)'],['if on edge, bounce','ชนขอบเวทีแล้วเด้งกลับ'],['set rotation style [left-right v]','ให้หันแค่ซ้าย-ขวา ตัวละครไม่กลับหัว'],['(x position)','รายงานตำแหน่ง x ปัจจุบัน']],
+ex:'ตัวอย่างของฉัน: “ซานต้าขับเลื่อนส่งของ” เลื่อนเหินขึ้นฟ้า วิ่งไปชนขอบจอแล้วเด้งกลับ',
+script:`when @greenFlag clicked
+set rotation style [left-right v]
+go to x: (-200) y: (-60)
+point in direction (90)
+glide (2) secs to x: (0) y: (80)
+repeat (30)
+move (10) steps
+next costume
+if on edge, bounce
+wait (0.05) seconds
+end`,
+result:'เลื่อนของซานต้าไหลขึ้นฟ้าใน 2 วินาที จากนั้นวิ่งไปทางขวาพร้อมสลับท่า ชนขอบแล้วหันกลับโดยไม่กลับหัว'},
+
 {t:'Looks & Appearance Blocks',th:'การจัดการรูปลักษณ์และการแสดงผล',c:C.looks,
-concept:'<p>Looks ควบคุมว่าตัวละครหน้าตาเป็นอย่างไร: พูด/คิดเป็นกรอบข้อความ เปลี่ยนชุด (costume) เปลี่ยนขนาด และซ่อนหรือแสดงตัว</p><p>การสลับ costume หลายภาพเร็ว ๆ ทำให้ตัวละครดูขยับได้ เหมือนสมุดภาพพลิก ส่วนฉากหลัง (backdrop) เปลี่ยนได้ด้วยบล็อกในหมวดเดียวกัน</p>',
-blocks:[['looks','พูด สวัสดี! 2 วินาที','แสดงกรอบคำพูดตามเวลาที่กำหนด (คิด = กรอบความคิด)'],['looks','เปลี่ยนเป็นชุดถัดไป','สลับไปยัง costume ถัดไป'],['looks','เปลี่ยนขนาดทีละ 10','ขยาย (บวก) หรือย่อ (ลบ) ตัวละคร'],['looks','ซ่อน / แสดง','ทำให้ตัวละครหายไปหรือปรากฏ']],
-ex:'ตัวอย่างของฉัน: “ตุ๊กตาหิมะโต” ตุ๊กตาหิมะโผล่มา ค่อย ๆ ตัวใหญ่ขึ้น โบกมือ แล้วกล่าวทักทาย',
-script:[['events','เมื่อคลิก 🏁',0,1],['looks','ซ่อน',0],['looks','ตั้งขนาดเป็น 50 %',0],['looks','แสดง',0],['control','ทำซ้ำ 5 ครั้ง',0],['looks','เปลี่ยนขนาดทีละ 10',1],['looks','เปลี่ยนเป็นชุดถัดไป',1],['control','รอ 0.3 วินาที',1],['looks','พูด หิมะตกแล้ว! 2 วินาที',0]],
-result:'ตุ๊กตาหิมะปรากฏจากขนาดครึ่งเดียวโตขึ้นเป็น 100% พร้อมสลับท่าโบกมือ แล้วพูดทักทาย'},
+concept:'<p>Looks ควบคุมหน้าตาของตัวละครและฉาก: พูด/คิดเป็นกรอบข้อความ เปลี่ยนชุด (costume) เปลี่ยนฉาก (backdrop) เปลี่ยนขนาด ใส่เอฟเฟกต์สี และซ่อนหรือแสดงตัว</p><p>การสลับ costume หลายภาพเร็ว ๆ ทำให้ตัวละครดูขยับได้ เหมือนสมุดภาพพลิก การสร้างตัวละครและฉากทำในแท็บ Costumes / Backdrops โดยวาดเองหรือเลือกจากคลัง</p>',
+blocks:[['say [Hello!] for (2) seconds','แสดงกรอบคำพูดตามเวลาแล้วหายไป'],['say [Hello!]','แสดงกรอบคำพูดค้างไว้'],['think [Hmm...] for (2) seconds','แสดงกรอบความคิด (ฟองเมฆ)'],['switch costume to (costume2 v)','เปลี่ยนเป็นชุดที่เลือก'],['next costume','สลับไปชุดถัดไป ใช้ทำแอนิเมชัน'],['switch backdrop to (backdrop1 v)','เปลี่ยนฉากหลัง'],['change size by (10)','ขยาย (บวก) หรือย่อ (ลบ)'],['set size to (100) %','ตั้งขนาดเป็นเปอร์เซ็นต์'],['change [color v] effect by (25)','เปลี่ยนสี/ความสว่าง/ความโปร่งใส'],['clear graphic effects','ล้างเอฟเฟกต์ทั้งหมด'],['show','แสดงตัวละคร'],['hide','ซ่อนตัวละคร'],['go to [front v] layer','ย้ายมาไว้ชั้นหน้าสุด']],
+ex:'ตัวอย่างของฉัน: “ตุ๊กตาหิมะโต” ฉากเปลี่ยนเป็นหิมะ ตุ๊กตาหิมะโผล่มา ค่อย ๆ ตัวใหญ่ขึ้น โบกมือ แล้วทักทาย',
+script:`when @greenFlag clicked
+switch backdrop to (Winter v)
+hide
+set size to (50) %
+show
+repeat (5)
+change size by (10)
+next costume
+wait (0.3) seconds
+end
+say [It's snowing!] for (2) seconds
+think [I hope it stays cold...] for (2) seconds`,
+result:'ตุ๊กตาหิมะปรากฏจากขนาด 50% โตขึ้นเป็น 100% พร้อมสลับท่าโบกมือ พูดทักทาย แล้วคิดในใจ'},
+
 {t:'Sound Blocks',th:'การจัดการเสียง',c:C.sound,
-concept:'<p>Sound เล่นไฟล์เสียงที่อยู่ในแท็บ Sounds ของตัวละคร ความต่างสำคัญ: <b>เล่นเสียงจนจบ</b> จะรอให้เสียงจบก่อนทำบล็อกถัดไป ส่วน <b>เริ่มเสียง</b> เล่นแล้วทำบล็อกถัดไปทันที (เสียงซ้อนกับการเคลื่อนไหวได้)</p>',
-blocks:[['sound','เล่นเสียง ระฆัง จนจบ','เล่นเสียงและรอจนจบ'],['sound','เริ่มเสียง ระฆัง','เล่นเสียงแล้วไปบล็อกถัดไปทันที'],['sound','หยุดเสียงทั้งหมด','หยุดทุกเสียงที่กำลังเล่น'],['sound','เปลี่ยนความดังทีละ -10','ปรับระดับเสียง']],
-ex:'ตัวอย่างของฉัน: “กระดิ่งจิงเกิลเบลล์” กดปุ่ม 1–3 ให้กระดิ่งแต่ละใบดังคนละโน้ต และกด Space เพื่อเงียบ',
-script:[['events','เมื่อกดปุ่ม 1',0,1],['looks','เปลี่ยนเป็นชุด กระดิ่งสั่น',0],['sound','เริ่มเสียง โด',0],['control','รอ 0.3 วินาที',0],['looks','เปลี่ยนเป็นชุด กระดิ่งนิ่ง',0],['events','เมื่อกดปุ่ม space',0,1],['sound','หยุดเสียงทั้งหมด',0]],
-result:'ผู้ใช้กดปุ่มเล่นทำนองจิงเกิลเบลล์ได้เอง กระดิ่งสั่นตามเสียง เป็นกิจกรรมโต้ตอบด้วยเสียง'},
+concept:'<p>Sound เล่นไฟล์เสียงในแท็บ Sounds ของตัวละคร ความต่างสำคัญ: <b>play sound until done</b> รอให้เสียงจบก่อนทำบล็อกถัดไป ส่วน <b>start sound</b> เล่นแล้วไปบล็อกถัดไปทันที เสียงจึงซ้อนกับการเคลื่อนไหวได้</p><p>ใช้เสียงประกอบฉาก (เพลงพื้นหลังวนด้วย forever) หรือสร้างกิจกรรมโต้ตอบ เช่น กดปุ่มแล้วมีเสียง</p>',
+blocks:[['play sound (Meow v) until done','เล่นเสียงจนจบแล้วค่อยทำต่อ'],['start sound (Meow v)','เล่นเสียงแล้วทำบล็อกถัดไปทันที'],['stop all sounds','หยุดทุกเสียง'],['change [pitch v] effect by (10)','ปรับเสียงสูง-ต่ำ หรือซ้าย-ขวา'],['clear sound effects','ล้างเอฟเฟกต์เสียง'],['change volume by (-10)','เพิ่ม/ลดความดัง'],['set volume to (100) %','ตั้งความดังเป็นเปอร์เซ็นต์'],['(volume)','รายงานความดังปัจจุบัน']],
+ex:'ตัวอย่างของฉัน: “กระดิ่งจิงเกิลเบลล์” มีเพลงพื้นหลังวน กดปุ่ม 1–3 ให้กระดิ่งดังคนละโน้ต และกด Space เพื่อเงียบ',
+script:`when @greenFlag clicked
+set volume to (60) %
+forever
+play sound (Xylo1 v) until done
+end
+
+when [1 v] key pressed
+switch costume to (bell ring v)
+start sound (C Elec Piano v)
+wait (0.3) seconds
+switch costume to (bell still v)
+
+when [space v] key pressed
+stop all sounds`,
+result:'เพลงพื้นหลังเล่นวนเบา ๆ ผู้ใช้กดปุ่มเล่นโน้ตทับได้ กระดิ่งสั่นตามเสียง กด Space แล้วทุกเสียงหยุด'},
+
 {t:'Events Blocks',th:'การจัดการเหตุการณ์',c:C.events,
-concept:'<p>Events เป็นจุดเริ่มต้นของทุกสคริปต์ (บล็อกหัวโค้ง) โปรแกรมจะรอจนเหตุการณ์เกิด เช่น คลิกธง กดปุ่ม คลิกตัวละคร แล้วจึงทำงาน</p><p><b>Broadcast</b> คือการส่ง “ข้อความ” ให้ตัวละครอื่นที่รอรับ ใช้ประสานงานหลายตัวละครให้ทำงานต่อกัน</p>',
-blocks:[['events','เมื่อคลิก 🏁','เริ่มเมื่อกดธงเขียว',1],['events','เมื่อกดปุ่ม space','เริ่มเมื่อกดปุ่มบนคีย์บอร์ด',1],['events','เมื่อตัวละครนี้ถูกคลิก','เริ่มเมื่อคลิกตัวละคร',1],['events','กระจายข่าว เปิดของขวัญ','ส่งข้อความไปหาทุกตัวละคร'],['events','เมื่อได้รับ เปิดของขวัญ','ทำงานเมื่อมีข้อความนั้นมาถึง',1]],
-ex:'ตัวอย่างของฉัน: “กล่องของขวัญเซอร์ไพรส์” คลิกกล่อง แล้วกล่องส่งข่าวให้เอลฟ์กระโดดออกมาอวยพร',
-script:[['events','เมื่อตัวละครนี้ถูกคลิก',0,1],['looks','เปลี่ยนเป็นชุด กล่องเปิด',0],['events','กระจายข่าว เปิดของขวัญ',0],['events','เมื่อได้รับ เปิดของขวัญ',0,1],['looks','แสดง',0],['motion','เลื่อนใน 0.5 วินาที ไปที่ x: 0 y: 40',0],['looks','พูด สุขสันต์วันคริสต์มาส! 2 วินาที',0]],
-result:'คลิกที่กล่อง กล่องเปิด และเอลฟ์ (อีกตัวละครหนึ่ง) เด้งขึ้นมาพูดอวยพร ทั้งที่ไม่ได้ถูกคลิกโดยตรง'},
+concept:'<p>Events คือ <b>จุดเริ่มต้นของโปรแกรม</b> (บล็อกหัวโค้ง) สคริปต์จะรอจนเหตุการณ์เกิด เช่น คลิกธง กดปุ่ม คลิกตัวละคร แล้วจึงทำงาน ตัวละครหนึ่งตัวมีหลายสคริปต์ทำงานพร้อมกันได้</p><p><b>Broadcast</b> ส่ง “ข้อความ” ให้ทุกตัวละคร ตัวที่มี when I receive ข้อความนั้นจะเริ่มทำงาน ใช้ประสานหลายตัวละครให้เล่นต่อกัน</p>',
+blocks:[['when @greenFlag clicked','เริ่มเมื่อกดธงเขียว'],['when [space v] key pressed','เริ่มเมื่อกดปุ่มบนคีย์บอร์ด'],['when this sprite clicked','เริ่มเมื่อคลิกตัวละครนี้'],['when backdrop switches to [backdrop1 v]','เริ่มเมื่อฉากเปลี่ยนเป็นฉากที่เลือก'],['when [loudness v] > (10)','เริ่มเมื่อเสียงไมค์หรือตัวจับเวลาเกินค่า'],['when I receive [message1 v]','เริ่มเมื่อได้รับข้อความ'],['broadcast (message1 v)','ส่งข้อความแล้วทำต่อทันที'],['broadcast (message1 v) and wait','ส่งข้อความแล้วรอผู้รับทำงานเสร็จ']],
+ex:'ตัวอย่างของฉัน: “กล่องของขวัญเซอร์ไพรส์” คลิกกล่อง กล่องส่งข่าวให้เอลฟ์กระโดดออกมาอวยพร',
+script:`when @greenFlag clicked
+hide
+go to x: (0) y: (-100)
+
+when this sprite clicked
+switch costume to (gift open v)
+broadcast (open gift v)
+
+when I receive [open gift v]
+show
+glide (0.5) secs to x: (0) y: (40)
+say [Merry Christmas!] for (2) seconds`,
+result:'กดธงแล้วเอลฟ์ซ่อนอยู่ คลิกที่กล่อง กล่องเปิด เอลฟ์ (อีกตัวละคร) เด้งขึ้นมาอวยพรทั้งที่ไม่ได้ถูกคลิกโดยตรง'},
+
 {t:'Control Blocks',th:'การควบคุมลำดับการทำงาน',c:C.control,
-concept:'<p>Control กำหนด “ลำดับ” ของคำสั่ง: รอ ทำซ้ำตามจำนวน ทำซ้ำตลอดไป ทำซ้ำจนกว่าเงื่อนไขเป็นจริง และเลือกทางด้วย ถ้า/มิฉะนั้น</p><p>เงื่อนไขในช่องหกเหลี่ยมให้ค่าจริงหรือเท็จ ถ้าจริงจะทำส่วนบน ถ้าเท็จทำส่วน “มิฉะนั้น”</p>',
-blocks:[['control','รอ 1 วินาที','หยุดชั่วคราวตามเวลา'],['control','ทำซ้ำ 10 ครั้ง','ทำคำสั่งข้างในซ้ำตามจำนวน'],['control','ทำซ้ำตลอดไป','วนไม่รู้จบจนกดหยุด'],['control','ถ้า ◇ แล้ว / มิฉะนั้น','เลือกทำตามเงื่อนไข'],['control','ทำซ้ำจนกระทั่ง ◇','วนจนกว่าเงื่อนไขเป็นจริง']],
-ex:'ตัวอย่างของฉัน: “หิมะตก” เกล็ดหิมะตกจากฟ้าจนแตะพื้น แล้วกลับขึ้นไปเริ่มใหม่ไม่รู้จบ',
-script:[['events','เมื่อคลิก 🏁',0,1],['control','ทำซ้ำตลอดไป',0],['motion','ไปที่ x: (สุ่ม -230 ถึง 230) y: 180',1],['control','ทำซ้ำจนกระทั่ง y < -170',1],['motion','เปลี่ยน y ทีละ -3',2],['control','ถ้า x > 0 แล้ว',2],['motion','เปลี่ยน x ทีละ 1',3],['control','มิฉะนั้น',2],['motion','เปลี่ยน x ทีละ -1',3]],
-result:'หิมะตกลงมาเฉียงออกจากกึ่งกลางจอ ถึงพื้นแล้วเกิดใหม่ด้านบนตรงตำแหน่งสุ่ม ทำให้ดูเหมือนหิมะตกตลอด'},
+concept:'<p>Control กำหนด <b>ลำดับ</b> ของคำสั่ง: รอ ทำซ้ำตามจำนวน ทำซ้ำตลอดไป ทำซ้ำจนกว่าเงื่อนไขเป็นจริง และเลือกทางด้วย if / else</p><p>ช่องหกเหลี่ยมรับเงื่อนไขที่ให้ค่าจริงหรือเท็จ ถ้าจริงทำส่วนบน ถ้าเท็จทำส่วน else ส่วน clone ใช้สร้างสำเนาตัวละครจำนวนมาก เช่น เกล็ดหิมะ</p>',
+blocks:[['wait (1) seconds','หยุดรอตามเวลา'],['repeat (10)\nend','ทำคำสั่งข้างในซ้ำตามจำนวน'],['forever\nend','วนไม่รู้จบจนกดหยุด'],['if <> then\nend','ทำเมื่อเงื่อนไขเป็นจริง'],['if <> then\nelse\nend','เลือกทำทางใดทางหนึ่ง'],['wait until <>','รอจนเงื่อนไขเป็นจริง'],['repeat until <>\nend','วนจนกว่าเงื่อนไขเป็นจริง'],['stop [all v]','หยุดโปรแกรมหรือสคริปต์'],['when I start as a clone','เริ่มทำงานเมื่อเป็นสำเนา'],['create clone of (myself v)','สร้างสำเนาตัวละคร'],['delete this clone','ลบสำเนานี้ทิ้ง']],
+ex:'ตัวอย่างของฉัน: “หิมะตก” สร้างเกล็ดหิมะเรื่อย ๆ แต่ละเกล็ดตกจนถึงพื้นแล้วหายไป',
+script:`when @greenFlag clicked
+hide
+forever
+create clone of (myself v)
+wait (0.2) seconds
+end
+
+when I start as a clone
+go to x: (pick random (-230) to (230)) y: (180)
+show
+repeat until <(y position) < (-170)>
+change y by (-3)
+if <(x position) > (0)> then
+change x by (1)
+else
+change x by (-1)
+end
+end
+delete this clone`,
+result:'เกล็ดหิมะเกิดใหม่ทุก 0.2 วินาทีที่ตำแหน่งสุ่ม ตกเฉียงออกจากกลางจอ ถึงพื้นแล้วลบตัวเอง จึงไม่ค้างเต็มจอ'},
+
 {t:'Sensing Blocks',th:'การตรวจจับและรับข้อมูล',c:C.sensing,
-concept:'<p>Sensing ให้โปรแกรม “รับรู้” สิ่งรอบตัว: ตัวละครแตะสิ่งอื่นไหม เมาส์อยู่ตรงไหน กดปุ่มอะไรอยู่ หรือถามผู้ใช้และเก็บคำตอบ</p><p>ส่วนใหญ่เป็นบล็อกเงื่อนไข (หกเหลี่ยม) จึงใช้คู่กับ ถ้า / ทำซ้ำจนกระทั่ง ในหมวด Control</p>',
-blocks:[['sensing','แตะ ซานต้า ?','จริงเมื่อแตะตัวละครหรือขอบที่เลือก'],['sensing','ตำแหน่ง x / y ของเมาส์','รายงานพิกัดเมาส์'],['sensing','ปุ่ม space ถูกกด?','จริงขณะกดปุ่มนั้นค้างอยู่'],['sensing','ถาม ชื่ออะไร? และรอ','แสดงช่องพิมพ์และรอคำตอบ'],['sensing','คำตอบ','เก็บสิ่งที่ผู้ใช้พิมพ์ล่าสุด']],
-ex:'ตัวอย่างของฉัน: “รับของขวัญ” ถามชื่อผู้เล่น ให้ถุงของซานต้าตามเมาส์ และร้องเมื่อรับของขวัญได้',
-script:[['events','เมื่อคลิก 🏁',0,1],['sensing','ถาม ชื่อของคุณคืออะไร? และรอ',0],['looks','พูด (คำตอบ) 2 วินาที',0],['control','ทำซ้ำตลอดไป',0],['motion','ไปที่ x: (ตำแหน่ง x ของเมาส์) y: -140',1],['control','ถ้า แตะ ของขวัญ ? แล้ว',1],['sound','เริ่มเสียง ติ๊ง',2]],
-result:'ระบบทักทายด้วยชื่อที่พิมพ์ ถุงเลื่อนซ้ายขวาตามเมาส์ และมีเสียงทุกครั้งที่ของขวัญตกลงในถุง'},
+concept:'<p>Sensing ให้โปรแกรม <b>รับรู้</b> สิ่งรอบตัว: แตะสิ่งอื่นหรือสีไหม เมาส์อยู่ตรงไหน กดปุ่มอะไรอยู่ หรือถามผู้ใช้แล้วเก็บคำตอบ</p><p>บล็อกหกเหลี่ยมใช้คู่กับ if / repeat until ในหมวด Control ส่วนบล็อกขอบมนรายงานค่าไปใช้ต่อ</p>',
+blocks:[['<touching (mouse-pointer v) ?>','จริงเมื่อแตะเมาส์ ขอบ หรือตัวละครที่เลือก'],['<touching color [#2ecc71] ?>','จริงเมื่อแตะสีที่เลือก'],['<color [#9b59b6] is touching [#1a237e] ?>','จริงเมื่อสีหนึ่งของตัวละครแตะอีกสี'],['(distance to (mouse-pointer v))','ระยะห่างจากเมาส์หรือตัวละคร'],['ask [What\'s your name?] and wait','แสดงช่องพิมพ์และรอคำตอบ'],['(answer)','เก็บคำตอบล่าสุดที่ผู้ใช้พิมพ์'],['<key (space v) pressed?>','จริงขณะกดปุ่มนั้นค้างอยู่'],['<mouse down?>','จริงขณะกดเมาส์'],['(mouse x)','ตำแหน่ง x ของเมาส์'],['(timer)','เวลาที่ผ่านไปเป็นวินาที'],['reset timer','เริ่มจับเวลาใหม่จาก 0']],
+ex:'ตัวอย่างของฉัน: “รับของขวัญ” ทักทายด้วยชื่อผู้เล่น ถุงของซานต้าตามเมาส์ มีเสียงเมื่อรับของขวัญได้',
+script:`when @greenFlag clicked
+ask [What's your name?] and wait
+say (join [Hi ] (answer)) for (2) seconds
+reset timer
+forever
+go to x: (mouse x) y: (-140)
+if <touching (Gift v) ?> then
+start sound (Collect v)
+end
+if <key (space v) pressed?> then
+say [Ho Ho Ho!] for (1) seconds
+end
+end`,
+result:'ตัวละครทักด้วยชื่อที่พิมพ์ ถุงเลื่อนซ้ายขวาตามเมาส์ มีเสียงเมื่อของขวัญตกใส่ และกด Space แล้วร้อง Ho Ho Ho'},
+
 {t:'Operators Blocks',th:'การใช้ตัวดำเนินการ',c:C.operators,
-concept:'<p>Operators คำนวณและเปรียบเทียบค่า แบ่งเป็น 3 กลุ่ม: <b>คณิตศาสตร์</b> (+ − × ÷, สุ่ม) <b>เปรียบเทียบ</b> (&gt; &lt; =) ให้ผลจริง/เท็จ และ <b>ตรรกะ</b> (และ หรือ ไม่) รวมถึงต่อข้อความด้วย “ต่อ”</p>',
-blocks:[['operators','( ) + ( ) − × ÷','บวก ลบ คูณ หาร'],['operators','สุ่ม 1 ถึง 10','สุ่มตัวเลขในช่วง'],['operators','( ) > ( ) < =','เปรียบเทียบ ได้ค่าจริง/เท็จ'],['operators','◇ และ ◇ / หรือ / ไม่','รวมเงื่อนไขหลายข้อ'],['operators','ต่อ สวัสดี กับ โลก','ต่อข้อความสองชุดเข้าด้วยกัน']],
-ex:'ตัวอย่างของฉัน: “นับคุกกี้จินเจอร์เบรด” สุ่มโจทย์บวกเลข ถ้าตอบถูกได้คุกกี้',
-script:[['events','เมื่อคลิก 🏁',0,1],['variables','ตั้ง a เป็น (สุ่ม 1 ถึง 10)',0],['variables','ตั้ง b เป็น (สุ่ม 1 ถึง 10)',0],['sensing','ถาม (ต่อ a กับ (ต่อ " + " กับ b)) และรอ',0],['control','ถ้า (คำตอบ) = (a + b) แล้ว',0],['looks','พูด ถูกต้อง! รับคุกกี้ 1 ชิ้น',1],['control','มิฉะนั้น',0],['looks','พูด (ต่อ "คำตอบคือ " กับ (a + b))',1]],
-result:'ได้โจทย์ใหม่ทุกครั้งที่กดธง ตัวละครเฉลยถ้าตอบผิด ฝึกทั้งการคำนวณ การเปรียบเทียบ และการต่อข้อความ'},
+concept:'<p>Operators คำนวณและเปรียบเทียบค่า แบ่งเป็น 3 กลุ่ม: <b>คณิตศาสตร์</b> (+ − × ÷ สุ่ม mod round) <b>เปรียบเทียบ</b> (&gt; &lt; =) ได้ค่าจริง/เท็จ และ <b>ตรรกะ</b> (and or not) รวมถึงจัดการข้อความ (join letter length contains)</p>',
+blocks:[['(() + ())','บวก'],['(() - ())','ลบ'],['(() * ())','คูณ'],['(() / ())','หาร'],['(pick random (1) to (10))','สุ่มตัวเลขในช่วง'],['<[] > (50)>','มากกว่า'],['<[] < (50)>','น้อยกว่า'],['<[] = (50)>','เท่ากับ'],['<<> and <>>','จริงเมื่อทั้งสองเงื่อนไขจริง'],['<<> or <>>','จริงเมื่อข้อใดข้อหนึ่งจริง'],['<not <>>','กลับค่าจริงเป็นเท็จ'],['(join [apple] [banana])','ต่อข้อความ'],['(letter (1) of [apple])','ดึงตัวอักษรตำแหน่งที่กำหนด'],['(length of [apple])','นับจำนวนตัวอักษร'],['(() mod ())','เศษจากการหาร'],['(round ())','ปัดเป็นจำนวนเต็ม']],
+ex:'ตัวอย่างของฉัน: “นับคุกกี้จินเจอร์เบรด” สุ่มโจทย์บวกเลข ตอบถูกได้คุกกี้ ตอบผิดเฉลย',
+script:`when @greenFlag clicked
+set [a v] to (pick random (1) to (10))
+set [b v] to (pick random (1) to (10))
+ask (join (a) (join [ + ] (b))) and wait
+if <(answer) = ((a) + (b))> then
+say [Correct! Have a cookie] for (2) seconds
+else
+say (join [The answer is ] ((a) + (b))) for (2) seconds
+end`,
+result:'ได้โจทย์ใหม่ทุกครั้งที่กดธง เช่น 7 + 4 ตอบ 11 ได้คุกกี้ ตอบผิดตัวละครบอกคำตอบที่ถูก'},
+
 {t:'Variables & Data Blocks',th:'การจัดการข้อมูลและตัวแปร',c:C.variables,
-concept:'<p>ตัวแปร (Variable) คือ “กล่อง” เก็บค่าหนึ่งค่า เช่น คะแนน เวลา ชื่อผู้เล่น เปลี่ยนค่าได้ระหว่างโปรแกรมทำงาน</p><p>รายการ (List) เก็บหลายค่าเรียงกันในชื่อเดียว เหมาะกับรายชื่อหรือคำตอบหลายข้อ เข้าถึงด้วยลำดับที่ 1, 2, 3...</p>',
-blocks:[['variables','สร้างตัวแปร คะแนน','ตั้งชื่อกล่องเก็บข้อมูลใหม่'],['variables','ตั้ง คะแนน เป็น 0','กำหนดค่าใหม่ทับค่าเดิม'],['variables','เปลี่ยน คะแนน ทีละ 1','บวกหรือลบจากค่าเดิม'],['lists','เพิ่ม (คำตอบ) ไปยัง คำอธิษฐาน','ใส่ข้อมูลต่อท้ายลิสต์'],['lists','รายการที่ 1 ของ คำอธิษฐาน','อ่านค่าในตำแหน่งที่ระบุ']],
+concept:'<p>ตัวแปร (Variable) คือ <b>กล่องเก็บค่าหนึ่งค่า</b> เช่น คะแนน เวลา ชื่อผู้เล่น เปลี่ยนค่าได้ระหว่างโปรแกรมทำงาน สร้างด้วยปุ่ม Make a Variable</p><p>รายการ (List) เก็บหลายค่าเรียงกันในชื่อเดียว เหมาะกับรายชื่อหรือคำตอบหลายข้อ อ้างถึงด้วยลำดับ 1, 2, 3 สร้างด้วยปุ่ม Make a List</p>',
+blocks:[['(my variable)','รายงานค่าในตัวแปร ติ๊กช่องเพื่อโชว์บนเวที'],['set [my variable v] to (0)','กำหนดค่าใหม่ทับค่าเดิม'],['change [my variable v] by (1)','บวกหรือลบจากค่าเดิม'],['show variable [my variable v]','แสดงตัวแปรบนเวที'],['hide variable [my variable v]','ซ่อนตัวแปร'],['add [thing] to [wishes v]','เพิ่มข้อมูลต่อท้ายลิสต์'],['delete all of [wishes v]','ล้างลิสต์'],['(item (1) of [wishes v])','อ่านค่าในตำแหน่งที่ระบุ'],['(length of [wishes v] :: list)','จำนวนข้อมูลในลิสต์'],['<[wishes v] contains [thing] ? :: list>','จริงเมื่อลิสต์มีข้อมูลนั้น']],
 ex:'ตัวอย่างของฉัน: “จดหมายถึงซานต้า” เก็บคำอธิษฐาน 3 ข้อลงลิสต์ และนับจำนวนดาวที่ได้',
-script:[['events','เมื่อคลิก 🏁',0,1],['variables','ตั้ง ดาว เป็น 0',0],['lists','ลบทั้งหมดของ คำอธิษฐาน',0],['control','ทำซ้ำ 3 ครั้ง',0],['sensing','ถาม อยากได้อะไรในคริสต์มาสนี้? และรอ',1],['lists','เพิ่ม (คำตอบ) ไปยัง คำอธิษฐาน',1],['variables','เปลี่ยน ดาว ทีละ 1',1],['looks','พูด (ต่อ "ซานต้ารับแล้ว: " กับ (รายการที่ 1 ของ คำอธิษฐาน))',0]],
-result:'บนเวทีแสดงลิสต์คำอธิษฐาน 3 ข้อ และตัวนับดาวเป็น 3 พร้อมตัวละครอ่านคำขอข้อแรก'},
-{t:'Block Coding Application Project',th:'โปรเจกต์ประยุกต์: ใช้ครบทั้ง 9 หมวด',c:'#0f5a38',big:1,
+script:`when @greenFlag clicked
+set [stars v] to (0)
+delete all of [wishes v]
+show variable [stars v]
+repeat (3)
+ask [What do you want for Christmas?] and wait
+add (answer) to [wishes v]
+change [stars v] by (1)
+end
+say (join [Santa got: ] (item (1) of [wishes v])) for (2) seconds`,
+result:'บนเวทีแสดงลิสต์ wishes 3 ข้อ และตัวแปร stars เป็น 3 ตัวละครอ่านคำขอข้อแรกให้ฟัง'},
+
+{t:'Block Coding Application Project',th:'โปรเจกต์ประยุกต์: ใช้ครบทั้ง 9 หมวด',c:'#0f5a38',
 concept:'<p>บทสุดท้ายนำทุกหมวดมาสร้างผลงานจริงหนึ่งชิ้น (เกม สื่อการเรียนรู้ แบบทดสอบ Animation หรือ Interactive Application) ธีมคริสต์มาส โดยต้องมีบล็อกจากทั้ง 9 ส่วนแรก</p><p>รายละเอียดเกมจะเติมภายหลัง ส่วนนี้วางโครงไว้ให้เพิ่มคำอธิบาย สคริปต์ ภาพหน้าจอ และฝังเกมได้ทันที</p>',
 blocks:[],
-extra:'<h4 style="margin:0 0 10px">เช็กลิสต์หมวดบล็อกที่ใช้ในโปรเจกต์</h4><ul class="check">'+[['motion','Motion'],['looks','Looks'],['sound','Sound'],['events','Events'],['control','Control'],['sensing','Sensing'],['operators','Operators'],['variables','Variables & Lists'],['lists','Lists']].map(([k,n])=>`<li style="background:${C[k]}">☐ ${n}</li>`).join('')+'</ul><p class="cap" style="margin-top:10px">เปลี่ยน ☐ เป็น ☑ เมื่อใส่หมวดนั้นในเกมแล้ว</p>',
-ex:'ชื่อเกมและวิธีเล่น: (กำลังออกแบบ)',script:[],
+extra:'<h4 style="margin:0 0 10px">เช็กลิสต์หมวดบล็อกที่ใช้ในโปรเจกต์</h4><ul class="check">'+[['motion','Motion'],['looks','Looks'],['sound','Sound'],['events','Events'],['control','Control'],['sensing','Sensing'],['operators','Operators'],['variables','Variables'],['lists','Lists']].map(([k,n])=>`<li style="background:${C[k]}">☐ ${n}</li>`).join('')+'</ul><p class="cap" style="margin-top:10px">เปลี่ยน ☐ เป็น ☑ เมื่อใส่หมวดนั้นในเกมแล้ว</p>',
+ex:'ชื่อเกมและวิธีเล่น: (กำลังออกแบบ)',script:'',
 result:'อธิบายผลลัพธ์ของเกมเมื่อทำเสร็จ'}
 ];
 L.forEach(s=>{s.scratch='';s.img='';s.reflection=''});
 /* ===== ตัวอย่างการกรอก: L[1].scratch='123456789'; L[1].img='images/lesson2.png'; L[1].reflection='...'; ===== */
 
-const blk=(k,t,hat)=>`<span class="blk${hat?' hat':''}" style="background:${C[k]||k}">${t}</span>`;
+const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const sb=code=>`<pre class="blocks">${esc(code)}</pre>`;
 const $=id=>document.getElementById(id);
-$('who').innerHTML=`<b>${STUDENT.name}</b>รหัสนิสิต ${STUDENT.id}<br>${STUDENT.course} · ${STUDENT.teacher}`;
+$('who').innerHTML=`<b>${STUDENT.name}</b>รหัสนิสิต ${STUDENT.id}<br>${[STUDENT.course,STUDENT.teacher].filter(Boolean).join(' · ')}`;
 $('footwho').textContent=`${STUDENT.name} · ${STUDENT.id}`;
 $('links').innerHTML=L.map((s,i)=>`<a href="#lesson-${i+1}">${i+1}. ${s.t.split(' ')[0]}</a>`).join('');
 const orn=(c,i)=>`<svg class="ball" viewBox="0 0 74 86" aria-hidden="true"><path d="M37 0v10" stroke="#9a8a6a" stroke-width="2"/><rect x="29" y="9" width="16" height="10" rx="2" fill="#e9a920"/><circle cx="37" cy="50" r="32" fill="${c}"/><path d="M8 44q29 12 58 0" stroke="#fff" stroke-width="3" fill="none" opacity=".65"/><circle cx="37" cy="50" r="32" fill="url(#orn)"/><text x="37" y="62" text-anchor="middle" font-family="Mitr" font-size="22" fill="#fff">${i+1}</text></svg>`;
 $('orns').innerHTML=L.map((s,i)=>`<li><a href="#lesson-${i+1}">${orn(s.c,i)}<span>${s.t}<small>${s.th}</small></span></a></li>`).join('');
-const script=sc=>sc.length?`<div class="script">${sc.map(([k,t,ind,hat])=>`<div style="margin-left:${(ind||0)*22}px">${blk(k,t,hat)}</div>`).join('')}</div>`:'<div class="slot">วางสคริปต์ของเกมที่นี่เมื่อออกแบบเสร็จ</div>';
+const script=sc=>sc?`<div class="script">${sb(sc)}</div>`:'<div class="slot">วางสคริปต์ของเกมที่นี่เมื่อออกแบบเสร็จ</div>';
 $('lessons').innerHTML=L.map((s,i)=>`
 <section class="band lesson" id="lesson-${i+1}" style="--c:${s.c}"><div class="wrap">
  <div class="lhead"><div class="num">${i+1}</div><div><h2>${s.t}</h2><p>${s.th}</p></div></div>
  <div class="cols">
   <div>
    <div class="box"><h3><i>1</i>Concept · หลักการทำงาน</h3>${s.concept}</div>
-   <div class="box"><h3><i>2</i>Block Description · หน้าที่ของบล็อก</h3>${s.blocks.length?`<div class="bl">${s.blocks.map(([k,t,d,h])=>`${blk(k,t,h)}<p>${d}</p>`).join('')}</div>`:''}${s.extra||''}</div>
+   <div class="box"><h3><i>2</i>Block Description · หน้าที่ของบล็อก</h3>${s.blocks.length?`<div class="bl">${s.blocks.map(([code,d])=>`<div class="bi"><div class="bv">${sb(code)}</div><p>${d}</p></div>`).join('')}</div>`:''}${s.extra||''}</div>
    <div class="box"><h3><i>3</i>Example · ตัวอย่างการใช้งาน</h3><p>${s.ex}</p>${script(s.script)}${s.code?`<p class="cap">แบบข้อความ (Python เทียบเคียง)</p><pre>${s.code}</pre>`:''}</div>
   </div>
   <div>
@@ -288,8 +400,9 @@ $('lessons').innerHTML=L.map((s,i)=>`
 </div></section>`).join('');
 /* scene: snowflakes + ornaments */
 let sd=7;const r=()=>(sd=sd*16807%2147483647)/2147483647;
-$('flakes').innerHTML=Array.from({length:38},()=>{const x=(r()*1000).toFixed(0),y=(r()*-400).toFixed(0),s=(.5+r()*.9).toFixed(2),d=(7+r()*9).toFixed(1),dl=(-r()*16).toFixed(1);return `<g transform="translate(${x} ${y}) scale(${s})"><use href="#sf" class="flake" style="animation-duration:${d}s;animation-delay:${dl}s"/></g>`}).join('');
+$('flakes').innerHTML=Array.from({length:70},()=>{const x=(r()*100).toFixed(1)+'%',y=(r()*-900).toFixed(0),s=(.5+r()*.9).toFixed(2),d=(7+r()*9).toFixed(1),dl=(-r()*16).toFixed(1);return `<svg x="${x}" y="0" overflow="visible"><g transform="translate(0 ${y}) scale(${s})" opacity="${(.45+r()*.5).toFixed(2)}"><use href="#sf" class="flake" style="animation-duration:${d}s;animation-delay:${dl}s"/></g></svg>`}).join('');
 const balls=[[-30,120,'#d81e2c'],[35,118,'#fff'],[-60,195,'#e9a920'],[10,205,'#d81e2c'],[70,190,'#fff'],[-95,280,'#fff'],[-30,290,'#e9a920'],[45,285,'#d81e2c'],[100,272,'#e9a920'],[-5,160,'#4C97FF'],[-80,240,'#d81e2c'],[80,240,'#4C97FF']];
+try{scratchblocks.renderMatching('pre.blocks',{style:'scratch3',languages:['en'],scale:0.675})}catch(err){document.body.classList.add('nosb')}
 $('balls').innerHTML=balls.map(([x,y,c])=>`<circle cx="${x}" cy="${y}" r="10" fill="${c}"/><circle cx="${x}" cy="${y}" r="10" fill="url(#orn)"/>`).join('');
 }
 </script>
